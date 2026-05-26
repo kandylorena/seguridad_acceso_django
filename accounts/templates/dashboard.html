@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card card-wide">
+    <h1>Panel de Usuario</h1>
+    <p>Bienvenido, <strong>{{ user.get_full_name|default:user.username }}</strong></p>
+
+    <h2>Información del Usuario</h2>
+    <div class="info-grid">
+        <div class="info-item"><span class="label">Username:</span> {{ user.username }}</div>
+        <div class="info-item"><span class="label">Nombre:</span> {{ user.first_name|default:"—" }}</div>
+        <div class="info-item"><span class="label">Apellido:</span> {{ user.last_name|default:"—" }}</div>
+        <div class="info-item"><span class="label">Email:</span> {{ user.email|default:"—" }}</div>
+        <div class="info-item full">
+            <span class="label">Grupos:</span>
+            {% if user.groups.all %}
+                {% for g in user.groups.all %}<span class="badge">{{ g.name }}</span> {% endfor %}
+            {% else %}
+                Ninguno
+            {% endif %}
+        </div>
+        <div class="info-item full">
+            <span class="label">Permiso admin:</span>
+            {% if perms.accounts.can_view_admin %}
+                <span class="badge badge-admin">Concedido</span>
+            {% else %}
+                No tiene
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline btn-sm">Admin Dashboard</a>
+        <a href="{% url 'home' %}" class="btn btn-outline btn-sm">Inicio</a>
+        <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Cerrar Sesión</a>
+    </div>
+</div>
+{% endblock %}

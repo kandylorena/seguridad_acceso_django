@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Inicio - Sistema de Autenticación{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Bienvenido</h1>
+    <p>Sistema de Autenticación y Control de Acceso construido con Django.</p>
+
+    {% if user.is_authenticated %}
+        <div class="alert alert-success">Hola, <strong>{{ user.username }}</strong> — sesión iniciada.</div>
+        <div class="actions">
+            <a href="{% url 'dashboard' %}" class="btn btn-primary">Ir al Dashboard</a>
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-outline">Admin Dashboard</a>
+        </div>
+    {% else %}
+        <p>No has iniciado sesión. Usa los enlaces de navegación para acceder al sistema.</p>
+    {% endif %}
+</div>
+{% endblock %}

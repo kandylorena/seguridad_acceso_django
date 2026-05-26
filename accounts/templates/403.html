@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Acceso Denegado{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Acceso Denegado</h1>
+    <div class="alert">No tienes los permisos necesarios para acceder a esta página.</div>
+    <p>Este recurso requiere el permiso <strong>accounts.can_view_admin</strong>.</p>
+    <p>Contacta al administrador del sistema si necesitas acceso.</p>
+    <div class="actions">
+        <a href="{% url 'dashboard' %}" class="btn btn-primary">Volver al Dashboard</a>
+        <a href="{% url 'home' %}" class="btn btn-outline">Ir al Inicio</a>
+    </div>
+</div>
+{% endblock %}

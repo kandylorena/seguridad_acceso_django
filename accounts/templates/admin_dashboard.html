@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="card card-wide">
+    <h1>Panel de Administración</h1>
+    <div class="alert alert-success">
+        Bienvenido, <strong>{{ user.get_full_name|default:user.username }}</strong>
+    </div>
+    <p>Este panel es visible solo para usuarios con el permiso <strong>accounts.can_view_admin</strong>.</p>
+
+    <h2>Acciones de Administración</h2>
+    <ul style="margin-left: 1.2rem; line-height: 1.8;">
+        <li>Gestionar usuarios</li>
+        <li>Ver reportes del sistema</li>
+        <li>Configuración avanzada</li>
+        <li>Auditoría de accesos</li>
+    </ul>
+
+    <div class="actions">
+        <a href="{% url 'dashboard' %}" class="btn btn-outline btn-sm">Dashboard</a>
+        <a href="{% url 'home' %}" class="btn btn-outline btn-sm">Inicio</a>
+        <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Cerrar Sesión</a>
+    </div>
+</div>
+{% endblock %}

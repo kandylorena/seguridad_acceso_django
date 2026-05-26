@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Registro de Usuario{% endblock %}
+{% block content %}
+<div class="card card-wide">
+    <h1>Crear Cuenta</h1>
+    <p>Completa el formulario para registrarte en el sistema.</p>
+
+    {% if error %}
+        <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label for="username">Usuario *</label>
+        <input type="text" name="username" id="username" required autofocus>
+
+        <label for="first_name">Nombre</label>
+        <input type="text" name="first_name" id="first_name">
+
+        <label for="last_name">Apellido</label>
+        <input type="text" name="last_name" id="last_name">
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" name="email" id="email">
+
+        <label for="password">Contraseña *</label>
+        <input type="password" name="password" id="password" required>
+
+        <label for="password_confirm">Confirmar contraseña *</label>
+        <input type="password" name="password_confirm" id="password_confirm" required>
+
+        <button type="submit" class="btn btn-primary" style="width:100%">Registrarse</button>
+    </form>
+
+    <div class="links">
+        <a href="{% url 'login' %}">¿Ya tienes cuenta? Inicia sesión</a>
+        <span class="sep">|</span>
+        <a href="{% url 'home' %}">Volver al inicio</a>
+    </div>
+</div>
+{% endblock %}

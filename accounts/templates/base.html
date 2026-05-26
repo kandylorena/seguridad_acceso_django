@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema de Autenticación{% endblock %}</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2f7;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background: #1a2a3a;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .navbar .brand {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .navbar .brand a { color: #fff; text-decoration: none; }
+        .navbar .nav-links a {
+            color: #b0c4de;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .navbar .nav-links a:hover { color: #fff; }
+        .navbar .user-info {
+            color: #b0c4de;
+            font-size: 0.9rem;
+        }
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .card-wide { max-width: 640px; }
+        .card h1 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: #1a2a3a;
+        }
+        .card h2 {
+            font-size: 1.15rem;
+            margin: 1.5rem 0 0.8rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #eef2f7;
+            padding-bottom: 0.4rem;
+        }
+        .card p { margin: 0.6rem 0; line-height: 1.6; }
+        .alert {
+            background: #fdecea;
+            color: #b71c1c;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            border-left: 4px solid #b71c1c;
+        }
+        .alert-success {
+            background: #e8f5e9;
+            color: #1b5e20;
+            border-left-color: #1b5e20;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem 1.5rem;
+        }
+        .info-item {
+            padding: 0.45rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.95rem;
+        }
+        .info-item .label { font-weight: 600; color: #555; }
+        .info-item.full { grid-column: 1 / -1; }
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 0.9rem 0 0.3rem;
+            font-size: 0.9rem;
+            color: #444;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+        input:focus { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,0.12); }
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.6rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+        .btn-primary {
+            background: #1a73e8;
+            color: #fff;
+            margin-top: 1.2rem;
+        }
+        .btn-primary:hover { background: #1557b0; }
+        .btn-danger {
+            background: #d32f2f;
+            color: #fff;
+        }
+        .btn-danger:hover { background: #b71c1c; }
+        .btn-outline {
+            background: transparent;
+            color: #1a73e8;
+            border: 2px solid #1a73e8;
+        }
+        .btn-outline:hover { background: #1a73e8; color: #fff; }
+        .btn-sm { padding: 0.4rem 1rem; font-size: 0.85rem; }
+        .actions {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .links {
+            margin-top: 1.2rem;
+            text-align: center;
+        }
+        .links a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .links a:hover { text-decoration: underline; }
+        .links .sep { color: #ccc; margin: 0 0.5rem; }
+        .badge {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.15rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge-admin { background: #fce4ec; color: #c62828; }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: #999;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 500px) {
+            .card { padding: 1.5rem; }
+            .info-grid { grid-template-columns: 1fr; }
+            .navbar { flex-direction: column; gap: 0.5rem; text-align: center; }
+            .navbar .nav-links a { margin: 0 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand"><a href="{% url 'home' %}">Seguridad Django</a></div>
+        <div>
+            {% if user.is_authenticated %}
+                <span class="user-info">{{ user.username }}</span>
+                <span class="nav-links">
+                    <a href="{% url 'dashboard' %}">Dashboard</a>
+                    <a href="{% url 'logout' %}">Cerrar Sesión</a>
+                </span>
+            {% else %}
+                <span class="nav-links">
+                    <a href="{% url 'login' %}">Iniciar Sesión</a>
+                    <a href="{% url 'signup' %}">Registrarse</a>
+                </span>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>Proyecto: Sistema de Autenticación y Control de Acceso — Django</footer>
+</body>
+</html>
