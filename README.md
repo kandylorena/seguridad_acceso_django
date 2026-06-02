@@ -636,3 +636,7 @@ Luego abrir http://127.0.0.1:8000/ en el navegador.
 | `PermissionRequiredMixin` | Mixin que verifica que el usuario tenga un permiso específico. |
 | `user.has_perm('app.codename')` | Verifica si un usuario tiene un permiso (desde Python). |
 | `perms.app.codename` | Verifica permisos desde templates. |
+
+
+# enlace git
+https://github.com/kandylorena/seguridad_acceso_django.git
